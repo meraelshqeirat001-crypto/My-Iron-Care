@@ -1,0 +1,10 @@
+{
+  "name": "دمي بأمان | My Iron Care",
+  "short_name": "دمي بأمان",
+  "description": "تطبيق توعوي لمتابعة مكملات الحديد والتغذية أثناء الحمل",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#faf7f8",
+  "theme_color": "#963d59",
+  "icons": []
+}

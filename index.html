@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#963d59">
+  <meta name="description" content="دمي بأمان - تطبيق توعوي لمتابعة مكملات الحديد والتغذية أثناء الحمل">
+  <title>دمي بأمان | My Iron Care</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="brand" data-page="home" aria-label="الرئيسية">
+      <span class="brand-mark">♥</span><span><b data-ar="دمي بأمان" data-en="My Iron Care">دمي بأمان</b><small data-ar="رفيقة رحلتك الصحية" data-en="Your pregnancy health companion">رفيقة رحلتك الصحية</small></span>
+    </button>
+    <div class="top-actions">
+      <button class="icon-btn" id="langBtn" title="Change language">EN</button>
+      <button class="icon-btn" id="themeBtn" title="Toggle theme">◐</button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="side-caption" data-ar="القائمة الرئيسية" data-en="MAIN MENU">القائمة الرئيسية</div>
+      <nav id="navigation">
+        <button class="nav-item active" data-page="home"><span>⌂</span><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></button>
+        <button class="nav-item" data-page="profile"><span>♡</span><span data-ar="ملفي الصحي" data-en="My Profile">ملفي الصحي</span></button>
+        <button class="nav-item" data-page="reminders"><span>◷</span><span data-ar="تذكير الحديد" data-en="Iron Reminder">تذكير الحديد</span></button>
+        <button class="nav-item" data-page="nutrition"><span>❋</span><span data-ar="التغذية والامتصاص" data-en="Nutrition Guide">التغذية والامتصاص</span></button>
+        <button class="nav-item" data-page="symptoms"><span>✚</span><span data-ar="الأعراض الجانبية" data-en="Side Effects">الأعراض الجانبية</span></button>
+        <button class="nav-item" data-page="education"><span>▤</span><span data-ar="التثقيف الصحي" data-en="Health Education">التثقيف الصحي</span></button>
+        <button class="nav-item" data-page="summary"><span>▧</span><span data-ar="ملخص الزيارة" data-en="Visit Summary">ملخص الزيارة</span></button>
+        <button class="nav-item" data-page="backup"><span>⇧</span><span data-ar="النسخ الاحتياطي" data-en="Backup & Restore">النسخ الاحتياطي</span></button>
+      </nav>
+      <div class="sidebar-note">
+        <span>🛡️</span>
+        <p data-ar="بياناتك محفوظة على هذا الجهاز فقط." data-en="Your data is stored on this device only.">بياناتك محفوظة على هذا الجهاز فقط.</p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="mobile-nav-wrap"><select id="mobileNav" aria-label="Navigate">
+        <option value="home">الرئيسية</option><option value="profile">ملفي الصحي</option><option value="reminders">تذكير الحديد</option><option value="nutrition">التغذية والامتصاص</option><option value="symptoms">الأعراض الجانبية</option><option value="education">التثقيف الصحي</option><option value="summary">ملخص الزيارة</option><option value="backup">النسخ الاحتياطي</option>
+      </select></div>
+
+      <section class="page active" id="page-home">
+        <div class="hero">
+          <div class="hero-copy">
+            <span class="eyebrow" data-ar="رعاية الأم • صحة أفضل" data-en="MATERNAL CARE • BETTER HEALTH">رعاية الأم • صحة أفضل</span>
+            <h1 data-ar="رحلتك نحو حمل صحي تبدأ بخطوة صغيرة" data-en="A healthier pregnancy starts with one small step">رحلتك نحو حمل صحي تبدأ بخطوة صغيرة</h1>
+            <p data-ar="تابعي مكمل الحديد، اهتمي بتغذيتك، وجهّزي أسئلتك لزيارتك القادمة." data-en="Track your iron supplement, support your nutrition, and prepare for your next visit.">تابعي مكمل الحديد، اهتمي بتغذيتك، وجهّزي أسئلتك لزيارتك القادمة.</p>
+            <button class="primary-btn" data-page="reminders" data-ar="تسجيل جرعة اليوم ←" data-en="Log today’s dose →">تسجيل جرعة اليوم ←</button>
+          </div>
+          <div class="hero-art"><div class="halo"></div><div class="pregnant-illustration">🤰🏻<span>♥</span></div><div class="floating-pill">＋ Fe</div></div>
+        </div>
+        <div class="section-heading"><div><span class="eyebrow" data-ar="نظرة سريعة" data-en="QUICK OVERVIEW">نظرة سريعة</span><h2 data-ar="ملخص متابعتك" data-en="Your tracking overview">ملخص متابعتك</h2></div><span class="date-chip" id="todayLabel"></span></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-icon pink">✓</div><span data-ar="التزام هذا الأسبوع" data-en="This week’s adherence">التزام هذا الأسبوع</span><strong id="homeAdherence">—%</strong><small data-ar="من الجرعات المسجلة" data-en="Of scheduled doses">من الجرعات المسجلة</small></article>
+          <article class="stat-card"><div class="stat-icon green">◷</div><span data-ar="الجرعة التالية" data-en="Next dose">الجرعة التالية</span><strong id="homeDose">—</strong><small data-ar="حسب الوقت الذي حددته" data-en="Based on your selected time">حسب الوقت الذي حددته</small></article>
+          <article class="stat-card"><div class="stat-icon gold">♡</div><span data-ar="الأعراض المسجلة" data-en="Symptoms logged">الأعراض المسجلة</span><strong id="homeSymptoms">0</strong><small data-ar="خلال آخر 7 أيام" data-en="In the last 7 days">خلال آخر 7 أيام</small></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel">
+            <div class="panel-title"><h3 data-ar="تذكير اليوم" data-en="Today’s reminder">تذكير اليوم</h3><button class="text-btn" data-page="reminders" data-ar="عرض التفاصيل" data-en="View details">عرض التفاصيل</button></div>
+            <div class="reminder-line"><div class="round-icon">💊</div><div class="grow"><b data-ar="مكمل الحديد" data-en="Iron supplement">مكمل الحديد</b><small id="homeDoseTime">حددي وقت الجرعة من صفحة التذكير</small></div><span class="status-pill" data-ar="متابعة" data-en="Track">متابعة</span></div>
+          </article>
+          <article class="panel tip-panel"><div class="tip-icon">🍊</div><div><span class="eyebrow" data-ar="نصيحة اليوم" data-en="TIP OF THE DAY">نصيحة اليوم</span><h3 data-ar="أضيفي مصدراً لفيتامين C" data-en="Add a source of vitamin C">أضيفي مصدراً لفيتامين C</h3><p data-ar="تناول البرتقال أو الفلفل الحلو مع الوجبة قد يساعد على امتصاص الحديد من المصادر النباتية." data-en="Having oranges or sweet peppers with a meal may help your body absorb iron from plant foods.">تناول البرتقال أو الفلفل الحلو مع الوجبة قد يساعد على امتصاص الحديد من المصادر النباتية.</p></div></article>
+        </div>
+        <div class="notice"><b data-ar="تذكير مهم" data-en="Important reminder">تذكير مهم</b><span data-ar="هذا التطبيق للتثقيف والمتابعة فقط، ولا يغني عن متابعة الحمل أو تعليمات الطبيب/الممرضة." data-en="This app is for education and tracking only. It does not replace prenatal care or your clinician’s instructions.">هذا التطبيق للتثقيف والمتابعة فقط، ولا يغني عن متابعة الحمل أو تعليمات الطبيب/الممرضة.</span></div>
+      </section>
+
+      <section class="page" id="page-profile">
+        <div class="page-heading"><span class="eyebrow" data-ar="متابعة شخصية" data-en="PERSONAL TRACKING">متابعة شخصية</span><h1 data-ar="ملفي الصحي" data-en="My Profile">ملفي الصحي</h1><p data-ar="احفظي مواعيد المتابعة المهمة دون الحاجة إلى إدخال اسمك أو معلومات تعريفية." data-en="Keep important follow-up dates without entering your name or identifying information.">احفظي مواعيد المتابعة المهمة دون الحاجة إلى إدخال اسمك أو معلومات تعريفية.</p></div>
+        <div class="form-card">
+          <h3 data-ar="مواعيد المتابعة" data-en="Follow-up dates">مواعيد المتابعة</h3>
+          <div class="form-grid">
+            <label><span data-ar="موعد الزيارة القادمة" data-en="Next clinic visit">موعد الزيارة القادمة</span><input type="date" id="visitDate"></label>
+            <label><span data-ar="موعد فحص الدم (CBC)" data-en="Blood test date (CBC)">موعد فحص الدم (CBC)</span><input type="date" id="cbcDate"></label>
+            <label><span data-ar="وقت مكمل الحديد المعتاد" data-en="Usual iron supplement time">وقت مكمل الحديد المعتاد</span><input type="time" id="doseTime" value="09:00"></label>
+            <label><span data-ar="ملاحظة اختيارية" data-en="Optional note">ملاحظة اختيارية</span><input type="text" id="profileNote" maxlength="120" placeholder="مثال: إحضار نتائج التحاليل"></label>
+          </div>
+          <button class="primary-btn" id="saveProfile" data-ar="حفظ المواعيد" data-en="Save dates">حفظ المواعيد</button><span class="saved-msg" id="profileSaved"></span>
+        </div>
+        <div class="notice info"><b data-ar="خصوصيتك أولاً" data-en="Privacy first">خصوصيتك أولاً</b><span data-ar="لا تدخلي الاسم الكامل أو رقم الهوية أو أي بيانات تعريفية حساسة. المعلومات تحفظ محلياً في المتصفح على هذا الجهاز." data-en="Do not enter your full name, ID number, or sensitive identifying details. Information is saved locally in this browser on this device.">لا تدخلي الاسم الكامل أو رقم الهوية أو أي بيانات تعريفية حساسة. المعلومات تحفظ محلياً في المتصفح على هذا الجهاز.</span></div>
+      </section>
+
+      <section class="page" id="page-reminders">
+        <div class="page-heading"><span class="eyebrow" data-ar="الالتزام العلاجي" data-en="TREATMENT ADHERENCE">الالتزام العلاجي</span><h1 data-ar="تذكير الحديد" data-en="Iron Reminder">تذكير الحديد</h1><p data-ar="سجّلي حالة الجرعة اليومية لمتابعة نمط الالتزام ومناقشته مع فريق الرعاية." data-en="Record each dose status to track adherence and discuss it with your care team.">سجّلي حالة الجرعة اليومية لمتابعة نمط الالتزام ومناقشته مع فريق الرعاية.</p></div>
+        <div class="content-grid">
+          <div class="form-card">
+            <h3 data-ar="تسجيل جرعة اليوم" data-en="Log today’s dose">تسجيل جرعة اليوم</h3>
+            <label><span data-ar="التاريخ" data-en="Date">التاريخ</span><input type="date" id="doseDate"></label>
+            <label><span data-ar="الحالة" data-en="Status">الحالة</span><select id="doseStatus"><option value="taken">تم تناولها / Taken</option><option value="delayed">مؤجلة / Delayed</option><option value="missed">فائتة / Missed</option></select></label>
+            <label><span data-ar="ملاحظة (اختياري)" data-en="Note (optional)">ملاحظة (اختياري)</span><input id="doseNote" maxlength="100" placeholder="مثال: تم تناولها بعد الإفطار"></label>
+            <button class="primary-btn" id="logDose" data-ar="حفظ سجل الجرعة" data-en="Save dose log">حفظ سجل الجرعة</button><p class="saved-msg" id="doseSaved"></p>
+            <div class="soft-box"><b data-ar="تذكير لطيف" data-en="A gentle reminder">تذكير لطيف</b><p data-ar="اتبعي الجرعة والتوقيت اللذين حددهما الطبيب. لا تضاعفي الجرعة لتعويض جرعة فائتة دون استشارة مختص." data-en="Follow the dose and timing prescribed by your clinician. Do not double a missed dose unless advised by a healthcare professional.">اتبعي الجرعة والتوقيت اللذين حددهما الطبيب. لا تضاعفي الجرعة لتعويض جرعة فائتة دون استشارة مختص.</p></div>
+          </div>
+          <div class="panel adherence-panel"><h3 data-ar="الالتزام خلال آخر 7 أيام" data-en="Adherence in the last 7 days">الالتزام خلال آخر 7 أيام</h3><div class="progress-ring" id="adherenceRing"><div><strong id="adherenceValue">—%</strong><small data-ar="جرعات تم تناولها" data-en="Doses taken">جرعات تم تناولها</small></div></div><div class="legend"><span><i class="dot green-dot"></i><span data-ar="تم" data-en="Taken">تم</span></span><span><i class="dot gold-dot"></i><span data-ar="مؤجل" data-en="Delayed">مؤجل</span></span><span><i class="dot red-dot"></i><span data-ar="فائت" data-en="Missed">فائت</span></span></div><p class="muted" data-ar="النسبة محسوبة من الأيام التي سُجلت لها جرعة خلال آخر 7 أيام." data-en="Calculated from dose entries recorded in the last 7 days.">النسبة محسوبة من الأيام التي سُجلت لها جرعة خلال آخر 7 أيام.</p></div>
+        </div>
+        <div class="panel table-panel"><div class="panel-title"><h3 data-ar="سجل الجرعات" data-en="Dose history">سجل الجرعات</h3><button class="text-btn" id="clearDoses" data-ar="مسح السجل" data-en="Clear history">مسح السجل</button></div><div class="table-wrap"><table><thead><tr><th data-ar="التاريخ" data-en="Date">التاريخ</th><th data-ar="الحالة" data-en="Status">الحالة</th><th data-ar="ملاحظة" data-en="Note">ملاحظة</th></tr></thead><tbody id="doseTable"><tr><td colspan="3">—</td></tr></tbody></table></div></div>
+        <div class="notice info"><b data-ar="حول التنبيهات" data-en="About reminders">حول التنبيهات</b><span data-ar="يمكنك تفعيل إشعارات المتصفح إذا كان مدعوماً، لكن التذكير يعمل فقط عندما يكون التطبيق مفتوحاً أو وفق دعم المتصفح. لا يُعد بديلاً عن منبه الهاتف." data-en="Browser notifications may be enabled where supported, but reminders depend on the app/browser being active. This is not a replacement for your phone alarm.">يمكنك تفعيل إشعارات المتصفح إذا كان مدعوماً، لكن التذكير يعمل فقط عندما يكون التطبيق مفتوحاً أو وفق دعم المتصفح. لا يُعد بديلاً عن منبه الهاتف.</span></div>
+      </section>
+
+      <section class="page" id="page-nutrition">
+        <div class="page-heading"><span class="eyebrow" data-ar="غذاء متوازن" data-en="BALANCED NUTRITION">غذاء متوازن</span><h1 data-ar="التغذية والامتصاص" data-en="Nutrition & Absorption">التغذية والامتصاص</h1><p data-ar="اختيارات غذائية متنوعة قد تدعم الحصول على الحديد وامتصاصه." data-en="Food choices that may support iron intake and absorption.">اختيارات غذائية متنوعة قد تدعم الحصول على الحديد وامتصاصه.</p></div>
+        <div class="food-grid">
+          <article class="food-card"><div class="food-emoji">🥩</div><h3 data-ar="مصادر الحديد الحيواني" data-en="Animal iron sources">مصادر الحديد الحيواني</h3><p data-ar="اللحوم المطهوة جيداً والدجاج والأسماك منخفضة الزئبق وفق إرشادات الحمل." data-en="Well-cooked meat, poultry, and low-mercury fish according to pregnancy guidance."></p><span class="food-tag" data-ar="حديد هيمي" data-en="Heme iron">حديد هيمي</span></article>
+          <article class="food-card"><div class="food-emoji">🥬</div><h3 data-ar="مصادر الحديد النباتي" data-en="Plant iron sources">مصادر الحديد النباتي</h3><p data-ar="العدس والفاصولياء والحمص والسبانخ والحبوب المدعمة بالحديد." data-en="Lentils, beans, chickpeas, spinach, and iron-fortified cereals."></p><span class="food-tag" data-ar="حديد غير هيمي" data-en="Non-heme iron">حديد غير هيمي</span></article>
+          <article class="food-card"><div class="food-emoji">🍊</div><h3 data-ar="فيتامين C" data-en="Vitamin C">فيتامين C</h3><p data-ar="البرتقال والليمون والفراولة والكيوي والفلفل الحلو؛ تناوليها مع الوجبات النباتية الغنية بالحديد." data-en="Oranges, lemon, strawberries, kiwi, and sweet peppers; pair with plant iron foods."></p><span class="food-tag" data-ar="يدعم الامتصاص" data-en="Supports absorption">يدعم الامتصاص</span></article>
+        </div>
+        <div class="panel"><h3 data-ar="تنظيم التوقيت" data-en="Timing matters">تنظيم التوقيت</h3><div class="timing-list"><div><span class="timing-icon">☕</span><div><b data-ar="الشاي والقهوة" data-en="Tea & coffee">الشاي والقهوة</b><p data-ar="قد يقللان امتصاص الحديد؛ اتركي فاصلًا زمنيًا حسب إرشادات مقدم الرعاية." data-en="May reduce iron absorption; separate them from iron according to your clinician’s advice."></p></div></div><div><span class="timing-icon">🥛</span><div><b data-ar="الكالسيوم ومنتجات الألبان" data-en="Calcium & dairy">الكالسيوم ومنتجات الألبان</b><p data-ar="قد يؤثر الكالسيوم في امتصاص الحديد؛ اسألي الطبيب/الصيدلي عن الفاصل المناسب بين المكملات." data-en="Calcium may affect iron absorption; ask your clinician or pharmacist about suitable spacing between supplements."></p></div></div><div><span class="timing-icon">💊</span><div><b data-ar="مكمل الحديد" data-en="Iron supplement">مكمل الحديد</b><p data-ar="التزمي بتعليمات الوصفة. قد يوصي المختص بتناوله على معدة فارغة أو مع الطعام إذا سبب انزعاجاً." data-en="Follow the prescription. A clinician may advise taking it on an empty stomach or with food if it causes discomfort."></p></div></div></div></div>
+        <div class="notice warning"><b data-ar="سلامة الغذاء أثناء الحمل" data-en="Food safety in pregnancy">سلامة الغذاء أثناء الحمل</b><span data-ar="تجنبي اللحوم والأسماك والبيض غير المطهوة جيداً، واختاري منتجات الألبان المبسترة. لا تستخدمي الكبد كمصدر للحديد أثناء الحمل بسبب محتواه المرتفع من فيتامين A." data-en="Avoid undercooked meat, fish, and eggs; choose pasteurized dairy. Avoid liver as an iron source during pregnancy because it is high in vitamin A.">تجنبي اللحوم والأسماك والبيض غير المطهوة جيداً، واختاري منتجات الألبان المبسترة. لا تستخدمي الكبد كمصدر للحديد أثناء الحمل بسبب محتواه المرتفع من فيتامين A.</span></div>
+      </section>
+
+      <section class="page" id="page-symptoms">
+        <div class="page-heading"><span class="eyebrow" data-ar="استمعي لجسمك" data-en="LISTEN TO YOUR BODY">استمعي لجسمك</span><h1 data-ar="الأعراض الجانبية" data-en="Side Effects">الأعراض الجانبية</h1><p data-ar="سجّلي ما تشعرين به للحصول على إرشادات عامة ومشاركة الملاحظات مع فريق الرعاية." data-en="Record how you feel to view general guidance and share notes with your care team.">سجّلي ما تشعرين به للحصول على إرشادات عامة ومشاركة الملاحظات مع فريق الرعاية.</p></div>
+        <div class="form-card"><h3 data-ar="ما الأعراض التي لاحظتها؟" data-en="Which symptoms have you noticed?">ما الأعراض التي لاحظتها؟</h3><div class="symptom-options">
+          <label class="check-card"><input type="checkbox" value="constipation"><span>🚽</span><b data-ar="إمساك" data-en="Constipation">إمساك</b></label>
+          <label class="check-card"><input type="checkbox" value="nausea"><span>🤢</span><b data-ar="غثيان" data-en="Nausea">غثيان</b></label>
+          <label class="check-card"><input type="checkbox" value="stomach"><span>〰️</span><b data-ar="انزعاج بالمعدة" data-en="Stomach discomfort">انزعاج بالمعدة</b></label>
+          <label class="check-card"><input type="checkbox" value="darkstool"><span>●</span><b data-ar="براز داكن" data-en="Dark stools">براز داكن</b></label>
+          <label class="check-card"><input type="checkbox" value="other"><span>＋</span><b data-ar="أعراض أخرى" data-en="Other symptoms">أعراض أخرى</b></label>
+        </div><label><span data-ar="تفاصيل أو تاريخ الملاحظة" data-en="Details or date noticed">تفاصيل أو تاريخ الملاحظة</span><input id="symptomNote" maxlength="180" placeholder="اكتبي ملاحظة مختصرة"></label><button class="primary-btn" id="saveSymptoms" data-ar="حفظ الأعراض" data-en="Save symptoms">حفظ الأعراض</button><p class="saved-msg" id="symptomSaved"></p></div>
+        <div class="panel"><h3 data-ar="نصائح داعمة عامة" data-en="General supportive tips">نصائح داعمة عامة</h3><div class="tip-list"><p>💧 <span data-ar="للإمساك: اشربي الماء وتناولي الألياف مع حركة مناسبة للحمل إذا سمح الطبيب." data-en="For constipation: drink water, eat fiber, and stay gently active if approved by your clinician."></span></p><p>🍽️ <span data-ar="للغثيان أو انزعاج المعدة: ناقشي توقيت تناول المكمل أو طريقة تناوله مع الطبيب/الصيدلي، ولا تغيّري الجرعة بنفسك." data-en="For nausea or stomach discomfort: discuss timing or how to take the supplement with your clinician or pharmacist; do not change the dose yourself."></span></p><p>📝 <span data-ar="قد يصبح لون البراز داكناً مع الحديد، لكن البراز الأسود القطراني أو المصحوب بضعف/دوخة يحتاج تقييماً طبياً عاجلاً." data-en="Iron can darken stools, but tarry black stools or stools with weakness/dizziness need urgent medical assessment."></span></p></div></div>
+        <div class="danger-box"><div class="danger-title">🚨 <span data-ar="علامات تستدعي المساعدة الطبية العاجلة" data-en="Seek urgent medical help">علامات تستدعي المساعدة الطبية العاجلة</span></div><ul><li data-ar="ضيق نفس شديد أو ألم في الصدر أو إغماء." data-en="Severe shortness of breath, chest pain, or fainting.">ضيق نفس شديد أو ألم في الصدر أو إغماء.</li><li data-ar="نزيف مهبلي أثناء الحمل أو ألم بطني شديد." data-en="Vaginal bleeding during pregnancy or severe abdominal pain.">نزيف مهبلي أثناء الحمل أو ألم بطني شديد.</li><li data-ar="صداع شديد مفاجئ أو اضطراب الرؤية أو تورم مفاجئ بالوجه/اليدين." data-en="Sudden severe headache, vision changes, or sudden swelling of face/hands.">صداع شديد مفاجئ أو اضطراب الرؤية أو تورم مفاجئ بالوجه/اليدين.</li><li data-ar="تفاعل تحسسي شديد مثل تورم الوجه أو اللسان أو صعوبة التنفس." data-en="Severe allergic reaction such as face/tongue swelling or difficulty breathing.">تفاعل تحسسي شديد مثل تورم الوجه أو اللسان أو صعوبة التنفس.</li></ul><b data-ar="اتصلي بالطوارئ المحلية أو توجهي إلى أقرب قسم طوارئ فوراً." data-en="Contact local emergency services or go to the nearest emergency department immediately.">اتصلي بالطوارئ المحلية أو توجهي إلى أقرب قسم طوارئ فوراً.</b></div>
+        <div class="panel table-panel"><h3 data-ar="سجل الأعراض" data-en="Symptom history">سجل الأعراض</h3><div id="symptomHistory" class="history-list">—</div></div>
+      </section>
+
+      <section class="page" id="page-education">
+        <div class="page-heading"><span class="eyebrow" data-ar="اعرفي أكثر" data-en="LEARN MORE">اعرفي أكثر</span><h1 data-ar="التثقيف الصحي" data-en="Health Education">التثقيف الصحي</h1><p data-ar="معلومات مبسطة تساعدك على فهم فقر الدم خلال الحمل." data-en="Simple information to help you understand anemia during pregnancy.">معلومات مبسطة تساعدك على فهم فقر الدم خلال الحمل.</p></div>
+        <div class="education-grid">
+          <article class="edu-card"><span>🩸</span><h3 data-ar="ما هو فقر الدم؟" data-en="What is anemia?">ما هو فقر الدم؟</h3><p data-ar="حالة يكون فيها مستوى الهيموغلوبين أو عدد خلايا الدم الحمراء أقل من المتوقع، مما قد يقلل قدرة الدم على نقل الأكسجين. يُقيّم خلال الحمل وفق التحاليل وعمر الحمل." data-en="A condition in which hemoglobin or red blood cell levels are below expected ranges, potentially reducing oxygen delivery. During pregnancy it is assessed using blood tests and pregnancy stage."></p></article>
+          <article class="edu-card"><span>🔎</span><h3 data-ar="أسباب وعوامل الخطورة" data-en="Causes & risk factors">أسباب وعوامل الخطورة</h3><p data-ar="قد يرتبط بنقص الحديد أو الفولات أو فيتامين B12، أو فقدان الدم، أو حالات صحية أخرى. يحدد الطبيب السبب بالفحوصات." data-en="It may be related to iron, folate, or vitamin B12 deficiency, blood loss, or other health conditions. A clinician determines the cause through assessment."></p></article>
+          <article class="edu-card"><span>🌿</span><h3 data-ar="الوقاية والدعم" data-en="Prevention & support">الوقاية والدعم</h3><p data-ar="احرصي على زيارات الحمل، واتبعي خطة المكملات الموصوفة، وتناولي غذاءً متنوعاً، وأجري التحاليل في مواعيدها." data-en="Attend prenatal visits, follow your prescribed supplement plan, eat a varied diet, and complete tests on schedule."></p></article>
+          <article class="edu-card"><span>⚠️</span><h3 data-ar="المضاعفات المحتملة" data-en="Possible complications">المضاعفات المحتملة</h3><p data-ar="قد يرتبط فقر الدم غير المعالج بمضاعفات للأم والجنين، وتختلف المخاطر حسب السبب والشدة. المتابعة المبكرة والعلاج المناسب مهمان." data-en="Untreated anemia may be associated with maternal and fetal complications; risks vary by cause and severity. Early assessment and appropriate treatment matter."></p></article>
+        </div>
+        <div class="notice"><b data-ar="الفحوصات المخبرية" data-en="Laboratory tests">الفحوصات المخبرية</b><span data-ar="قد يطلب مقدم الرعاية CBC وفحوصات إضافية مثل مخزون الحديد (Ferritin) حسب الحالة. لا تفسري النتائج وحدك؛ ناقشيها مع الطبيب." data-en="Your clinician may request a CBC and additional tests such as ferritin depending on your situation. Do not interpret results alone; discuss them with your clinician."></span></div>
+      </section>
+
+      <section class="page" id="page-summary">
+        <div class="page-heading"><span class="eyebrow" data-ar="استعداد للعيادة" data-en="CLINIC READY">استعداد للعيادة</span><h1 data-ar="ملخص الزيارة القادمة" data-en="Next Visit Summary">ملخص الزيارة القادمة</h1><p data-ar="ملخص قابل للطباعة أو المشاركة لمساعدتك على مناقشة المتابعة مع الممرضة أو الطبيب." data-en="A printable, shareable summary to help discuss your follow-up with your nurse or doctor.">ملخص قابل للطباعة أو المشاركة لمساعدتك على مناقشة المتابعة مع الممرضة أو الطبيب.</p></div>
+        <div class="summary-paper" id="summaryPaper"><div class="summary-header"><div><span class="eyebrow">MY IRON CARE</span><h2 data-ar="ملخص المتابعة الصحية" data-en="Health Tracking Summary">ملخص المتابعة الصحية</h2></div><div class="summary-logo">♥</div></div><div class="summary-meta" id="summaryDates"></div><div class="summary-stats" id="summaryStats"></div><h3 data-ar="الأعراض المسجلة" data-en="Recorded symptoms">الأعراض المسجلة</h3><div id="summarySymptoms">—</div><h3 data-ar="ملاحظات المتابعة" data-en="Follow-up notes">ملاحظات المتابعة</h3><p id="summaryNote">—</p><div class="summary-footer" data-ar="تم إنشاء هذا الملخص من بيانات أدخلتها المستخدمة. لا يُعد تشخيصاً أو بديلاً عن التقييم الطبي." data-en="This summary is based on user-entered data. It is not a diagnosis or a substitute for clinical assessment.">تم إنشاء هذا الملخص من بيانات أدخلتها المستخدمة. لا يُعد تشخيصاً أو بديلاً عن التقييم الطبي.</div></div>
+        <div class="action-row"><button class="primary-btn" id="printSummary" data-ar="طباعة / حفظ PDF" data-en="Print / Save PDF">طباعة / حفظ PDF</button><button class="secondary-btn" id="shareSummary" data-ar="مشاركة الملخص" data-en="Share summary">مشاركة الملخص</button></div>
+      </section>
+
+      <section class="page" id="page-backup">
+        <div class="page-heading"><span class="eyebrow" data-ar="تحكمي ببياناتك" data-en="YOUR DATA, YOUR CONTROL">تحكمي ببياناتك</span><h1 data-ar="النسخ الاحتياطي والاستعادة" data-en="Backup & Restore">النسخ الاحتياطي والاستعادة</h1><p data-ar="نزّلي نسخة من بياناتك أو استعيدي نسخة سابقة على هذا الجهاز." data-en="Download a copy of your data or restore a previous backup on this device.">نزّلي نسخة من بياناتك أو استعيدي نسخة سابقة على هذا الجهاز.</p></div>
+        <div class="backup-grid"><article class="panel backup-card"><div class="backup-icon">⇩</div><h3 data-ar="إنشاء نسخة احتياطية" data-en="Create a backup">إنشاء نسخة احتياطية</h3><p data-ar="تنزيل ملف JSON يحتوي على مواعيدك وسجل الجرعات والأعراض." data-en="Download a JSON file containing your dates, dose history, and symptoms.">تنزيل ملف JSON يحتوي على مواعيدك وسجل الجرعات والأعراض.</p><button class="primary-btn" id="exportBackup" data-ar="تنزيل النسخة" data-en="Download backup">تنزيل النسخة</button></article><article class="panel backup-card"><div class="backup-icon">⇧</div><h3 data-ar="استعادة نسخة احتياطية" data-en="Restore a backup">استعادة نسخة احتياطية</h3><p data-ar="اختاري ملف نسخة احتياطية سابقاً. ستُستبدل البيانات الحالية بالبيانات الموجودة في الملف." data-en="Choose a previous backup file. Current data will be replaced by the data in the file.">اختاري ملف نسخة احتياطية سابقاً. ستُستبدل البيانات الحالية بالبيانات الموجودة في الملف.</p><input type="file" id="importFile" accept=".json,application/json"><button class="secondary-btn" id="importBackup" data-ar="استعادة البيانات" data-en="Restore data">استعادة البيانات</button></article></div>
+        <div class="notice warning"><b data-ar="تنبيه الخصوصية" data-en="Privacy notice">تنبيه الخصوصية</b><span data-ar="لا ترفعي النسخة الاحتياطية إلى جهاز أو خدمة مشتركة. احفظيها في مكان آمن، واحذفيها عند عدم الحاجة. مسح بيانات المتصفح قد يؤدي إلى فقدان البيانات المحلية." data-en="Do not upload your backup to a shared device or service. Keep it secure and delete it when no longer needed. Clearing browser data may erase local information.">لا ترفعي النسخة الاحتياطية إلى جهاز أو خدمة مشتركة. احفظيها في مكان آمن، واحذفيها عند عدم الحاجة. مسح بيانات المتصفح قد يؤدي إلى فقدان البيانات المحلية.</span></div>
+        <div class="panel danger-zone"><h3 data-ar="إعادة ضبط التطبيق" data-en="Reset application">إعادة ضبط التطبيق</h3><p data-ar="يمسح جميع البيانات المحفوظة محلياً من هذا المتصفح." data-en="Deletes all data saved locally in this browser.">يمسح جميع البيانات المحفوظة محلياً من هذا المتصفح.</p><button class="danger-btn" id="resetApp" data-ar="حذف جميع البيانات" data-en="Delete all data">حذف جميع البيانات</button></div>
+      </section>
+
+      <footer class="app-footer"><span>♥ <b>دمي بأمان</b> · My Iron Care</span><span data-ar="تطبيق توعوي تجريبي | لا يغني عن الاستشارة الطبية" data-en="Educational demo | Not a substitute for medical advice">تطبيق توعوي تجريبي | لا يغني عن الاستشارة الطبية</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
